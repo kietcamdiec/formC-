@@ -1,9 +1,20 @@
+
+
+using System;
+using Microsoft.EntityFrameworkCore;
+using net_form.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+// ?? ??ng ký DbContext ? ?ây (sau khi t?o builder)
+builder.Services.AddDbContext<AppDbContext>(options =>
+	options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
