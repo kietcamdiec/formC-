@@ -90,7 +90,7 @@ namespace net_form.Controllers
             {
                 return NotFound();
             }
-			ViewData["BankId"] = new SelectList(_context.QuestionBanks, "Id", "Name", question.BankId);
+			ViewData["BankId"] = new SelectList(_context.QuestionBanks, "Id", "Title", question.BankId);
 			ViewData["TypeId"] = new SelectList(_context.QuestionTypes, "Id", "Name", question.TypeId);
 			return View(question);
         }
@@ -127,7 +127,7 @@ namespace net_form.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-			ViewData["BankId"] = new SelectList(_context.QuestionBanks, "Id", "Name", question.BankId);
+			ViewData["BankId"] = new SelectList(_context.QuestionBanks, "Id", "Title", question.BankId);
 			ViewData["TypeId"] = new SelectList(_context.QuestionTypes, "Id", "Name", question.TypeId);
 			return View(question);
         }
